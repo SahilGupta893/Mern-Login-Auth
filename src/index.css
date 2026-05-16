@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+/* Base */
+body {
+  @apply antialiased;
+}
+
+:root {
+  --bg-start: #eff6ff;
+  --bg-end: #f8fafc;
+  --surface: rgba(255,255,255,0.88);
+  --surface-strong: rgba(255,255,255,0.96);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --border-strong: rgba(148,163,184,0.24);
+  --accent: #6366f1;
+  --accent-soft: rgba(99,102,241,0.12);
+  --shadow: 0 30px 90px rgba(15,23,42,0.08);
+}
+
+html.theme-dark {
+  --bg-start: #020617;
+  --bg-end: #0f172a;
+  --surface: rgba(15,23,42,0.86);
+  --surface-strong: rgba(15,23,42,0.95);
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-strong: rgba(148,163,184,0.16);
+  --accent: #818cf8;
+  --accent-soft: rgba(129,140,248,0.12);
+  --shadow: 0 30px 90px rgba(0,0,0,0.45);
+}
+
+.app-shell {
+  background: radial-gradient(circle at top left, rgba(99,102,241,0.16), transparent 22%),
+              radial-gradient(circle at bottom right, rgba(168,85,247,0.14), transparent 28%),
+              linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  color: var(--text-primary);
+}
+
+.theme-toggle {
+  cursor: pointer;
+  background: rgba(255,255,255,0.85);
+  color: #0f172a;
+  border: 1px solid rgba(148,163,184,0.24);
+  box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+  backdrop-filter: blur(16px);
+}
+
+html.theme-dark .theme-toggle {
+  background: rgba(15,23,42,0.9);
+  color: #e2e8f0;
+  border-color: rgba(148,163,184,0.15);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.38);
+}
+
+.glass-panel {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(148,163,184,0.16);
+  box-shadow: 0 30px 75px rgba(15,23,42,0.08);
+  backdrop-filter: blur(18px);
+}
+
+html.theme-dark .glass-panel {
+  background: rgba(15,23,42,0.88);
+  border-color: rgba(148,163,184,0.14);
+}
+
+.surface-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+html.theme-dark .surface-panel {
+  background: rgba(15,23,42,0.88);
+}
+
+/* ========== Global keyframe animations ========== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes floatBlob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.04);
+  }
+}
+
+.animate-blob {
+  animation: floatBlob 9s ease-in-out infinite;
+}
+
+.animate-blob.delay-2000 {
+  animation-delay: 2s;
+}
+
+@keyframes tableRowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation utility classes for use with Tailwind */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+  animation-fill-mode: backwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s ease-out forwards;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.2s ease-out forwards;
+}
+
+.animate-modal-content {
+  animation: scaleIn 0.25s ease-out forwards;
+}
+
+/* Stagger children (e.g. table rows) */
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.06s; }
+.stagger-3 { animation-delay: 0.09s; }
+.stagger-4 { animation-delay: 0.12s; }
+.stagger-5 { animation-delay: 0.15s; }
+.stagger-6 { animation-delay: 0.18s; }
+.stagger-7 { animation-delay: 0.21s; }
+.stagger-8 { animation-delay: 0.24s; }
+.stagger-9 { animation-delay: 0.27s; }
+.stagger-10 { animation-delay: 0.3s; }
+
+/* Smooth transitions for interactive elements */
+.btn-action {
+  @apply transition-all duration-200 ease-out;
+}
+
+.btn-action:hover {
+  @apply scale-105;
+}
+
+.btn-action:active {
+  @apply scale-95;
+}
+
+/* Modern glass and 3D surface styles */
+.project-card,
+.dashboard-card,
+.profile-panel,
+.modal-panel,
+.glass-panel {
+  border-radius: 32px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 40px 110px rgba(15,23,42,0.12);
+  backdrop-filter: blur(22px);
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+html.theme-dark .project-card,
+html.theme-dark .dashboard-card,
+html.theme-dark .profile-panel,
+html.theme-dark .modal-panel,
+html.theme-dark .glass-panel {
+  background: rgba(15,23,42,0.82);
+  border-color: rgba(148,163,184,0.18);
+}
+
+.project-card:hover,
+.dashboard-card:hover,
+.profile-panel:hover,
+.modal-panel:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 48px 140px rgba(15,23,42,0.18);
+}
+
+.btn-modern {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 9999px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 40%, #ec4899 100%);
+  box-shadow: 0 18px 45px rgba(99,102,241,0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  text-decoration: none;
+}
+
+.btn-modern:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 22px 60px rgba(99,102,241,0.24);
+}
+
+.btn-modern.secondary {
+  background: rgba(15,23,42,0.9);
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.btn-modern.outline {
+  /* background: rgba(255,255,255,0.12); */
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.heading-glow {
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.glow-ring {
+  position: absolute;
+  inset: -20px;
+  border-radius: 36px;
+  background: radial-gradient(circle at top left, rgba(99,102,241,0.22), transparent 25%),
+              radial-gradient(circle at bottom right, rgba(236,72,153,0.18), transparent 24%);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,250,252,0.96));
+  border-radius: 32px;
+  border: 1px solid rgba(148,163,184,0.24);
+  box-shadow: 0 32px 90px rgba(15,23,42,0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(99,102,241,0.16), transparent 35%);
+  pointer-events: none;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 38px 112px rgba(15,23,42,0.16);
+}
+
+.project-card h3,
+.project-card p,
+.project-card span,
+.project-card button {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card .tech-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(99,102,241,0.12);
+  color: #4338ca;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.project-card .tech-pill:hover {
+  transform: translateY(-1px) scale(1.03);
+  background: rgba(99,102,241,0.18);
+}
+
+.modal-panel {
+  border-radius: 32px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(148,163,184,0.18);
+  box-shadow: 0 42px 120px rgba(15,23,42,0.16);
+  backdrop-filter: blur(18px);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.modal-panel input,
+.modal-panel textarea,
+.modal-panel select {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(148,163,184,0.35);
+  background: rgba(255,255,255,0.95);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.modal-panel input:focus,
+.modal-panel textarea:focus,
+.modal-panel select:focus {
+  outline: none;
+  border-color: rgba(99,102,241,0.7);
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+}
+
+.modal-panel button {
+  min-width: 120px;
+}
+
+html.theme-dark .modal-panel {
+  background: rgba(15,23,42,0.92);
+  border-color: rgba(148,163,184,0.16);
+}
+
+html.theme-dark .modal-panel input,
+html.theme-dark .modal-panel textarea,
+html.theme-dark .modal-panel select {
+  background: rgba(15,23,42,0.88);
+  border-color: rgba(71,85,105,0.55);
+  color: #e2e8f0;
+}
+
+html.theme-dark .modal-panel input:focus,
+html.theme-dark .modal-panel textarea:focus,
+html.theme-dark .modal-panel select:focus {
+  border-color: rgba(129,140,248,0.75);
+  box-shadow: 0 0 0 4px rgba(129,140,248,0.12);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(99,102,241,0.12);
+  color: #4338ca;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+html.theme-dark .project-card {
+  background: rgba(15,23,42,0.88);
+  border-color: rgba(148,163,184,0.16);
+}
+
+html.theme-dark .project-card::before,
+html.theme-dark .project-card::after {
+  opacity: 0.25;
+}
+
+.btn-modern.secondary,
+.btn-modern.outline {
+  border: 1px solid rgba(15,23,42,0.12);
+}
+
+.btn-modern.secondary:hover,
+.btn-modern.outline:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.glass-panel {
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(148,163,184,0.16);
+  box-shadow: 0 35px 95px rgba(15,23,42,0.12);
+}
+
+html.theme-dark .glass-panel {
+  background: rgba(15,23,42,0.78);
+}
+
+.project-grid {
+  display: grid;
+  gap: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
